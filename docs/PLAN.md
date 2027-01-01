@@ -13,7 +13,7 @@ fallback notices.
 | Plugin | Localization today |
 |---|---|
 | EmbyTuneIn | Full implementation on `oconnoradv-recovery-and-discovery-improvements` (RC6.x): `Configuration/localization.js`, catalogs in `Localization/*.json`, `TuneInLocalizationService`/`Store`/`Download`, tests `LocalizationTests.cs`, `localization.test.cjs`. The control panel follows the administrator's Emby display language via `globalize.getCurrentLocale()`; server-generated library names use a saved `LibraryLanguage` setting. |
-| EpisodeCompass | In progress: control panel in English and German following the administrator's Emby language, plus a saved server-wide **badge language** for artwork text. Its localization code is being kept in a self-contained folder to make extraction easy. |
+| EpisodeCompass | In progress: control panel in English, German and Japanese (Japanese AI-drafted and labelled until reviewed) following the administrator's Emby language, plus a saved server-wide **badge language** for artwork text. Its localization code is being kept in a self-contained folder to make extraction easy. |
 | EmbyImmich | English only. |
 
 ## Design decisions
@@ -56,7 +56,7 @@ for drawing text on images without server fonts (from EpisodeCompass).
 
 ## Steps
 
-1. **Wait for EpisodeCompass** to finish its English/German control panel and badge-language work, so there are two real
+1. **Wait for EpisodeCompass** to finish its English/German/Japanese control panel and badge-language work, so there are two real
    implementations to compare.
 2. **Extract** the common parts of TuneIn's `localization.js` and its C# catalog/service classes, and the common pieces
    of EpisodeCompass. Keep TuneIn's behaviour and tests as the reference.
@@ -71,7 +71,7 @@ for drawing text on images without server fonts (from EpisodeCompass).
 
 - The shared tests pass on .NET 8 and .NET 10 and in Node.
 - Each plugin's existing tests pass after syncing, and its control panel looks the same in English.
-- Manual check in the Emby web app on Windows and Linux: German, one language without a translation (English with the
+- Manual check in the Emby web app on Windows and Linux: German, Japanese, one language without a translation (English with the
   notice), and one right-to-left language for the notice text.
 - Two plugins installed together on one server, each with its own copy, load without conflicts.
 
